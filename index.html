@@ -1,0 +1,1808 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Richfield Chairs - High-End Ergonomic Seating (Animated Pro)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <style>
+    /* ---------------- Professional, High-Contrast Theme + Motion ---------------- */
+    :root{
+      --color-primary:#0f172a; /* Deeper slate for more contrast */
+      --color-accent:#b8860b;  /* Metallic Gold/Bronze Accent */
+      --color-accent-2:#7c3aed;/* Royal purple for micro-highlights */
+      --color-background:#f8fafc; /* Soft backdrop */
+      --color-card:#ffffff;
+      --color-text-light:#475569;
+      --color-border:#e5e7eb;
+      --radius:14px;
+      --shadow-sm:0 4px 12px rgba(2,6,23,.06);
+      --shadow-md:0 12px 30px rgba(2,6,23,.10);
+      --ease:cubic-bezier(.2,.9,.2,1);
+      --container:1280px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--color-background);color:var(--color-primary);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.6}
+    a{color:var(--color-accent);text-decoration:none;transition:color .2s}
+    a:hover{color:#a57508}
+    .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+    /* ---------- Top Nav: sticky + shrink on scroll + gradient underline hover ---------- */
+    header.nav{position:sticky;top:0;z-index:1200;background:linear-gradient(180deg,#ffffff,rgba(255,255,255,.85));backdrop-filter:saturate(1.2) blur(8px);box-shadow:var(--shadow-sm);transition:all .28s var(--ease)}
+    header.nav.shrink{transform:translateY(-2px)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;transition:padding .25s var(--ease)}
+    header.nav.shrink .nav-inner{padding:8px 0}
+
+    .brand h1{margin:0;font-size:26px;color:var(--color-primary);font-weight:900;letter-spacing:-.5px;font-family:Playfair Display,serif}
+    .brand h1 span{color:var(--color-accent)}
+    nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center}
+    nav a.navlink{font-weight:700;color:var(--color-primary);padding:6px 0;position:relative}
+    nav a.navlink::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,var(--color-accent),var(--color-accent-2));transition:width .35s var(--ease)}
+    nav a.navlink:hover::after{width:100%}
+
+    /* Buttons + ripple */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;border:1px solid var(--color-accent);cursor:pointer;font-weight:800;transition:transform .2s,box-shadow .2s;letter-spacing:.5px;text-transform:uppercase;position:relative;overflow:hidden}
+    .btn-primary{background:var(--color-accent);color:#fff;border-color:var(--color-accent);box-shadow:0 10px 24px rgba(184,134,11,.25)}
+    .btn-primary:hover{transform:translateY(-1px)}
+    .btn-outline{background:transparent;color:var(--color-accent)}
+    .btn-outline:hover{background:var(--color-accent);color:var(--color-card)}
+    .btn .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.6);animation:ripple .6s linear}
+    @keyframes ripple{to{transform:scale(4);opacity:0}}
+    /* === Fix for product action buttons (paste after your .btn rules) === */
+/* Fix action buttons layout so 'Buy Now' doesn't wrap / clip */
+.actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;  /* allow wrapping on very narrow screens */
+  min-height: 44px;  /* reserve vertical space for buttons */
+}
+
+/* make all action buttons compact and prevent internal wrapping */
+.actions .btn{
+  white-space:nowrap; /* prevent text from breaking into two lines */
+  padding: 8px 10px; /* smaller padding so text fits */
+  font-size: 13px;
+  line-height: 1;
+  min-width: 0;  /* let flex shrink buttons if space is tight */
+  border-radius: 10px;
+}
+
+/* give buy button a slightly stronger presence */
+.btn-success{
+  padding:8px 12px;
+  font-weight:800;
+}
+
+/* Keep the Compare checkbox pinned to the right on larger screens */
+.actions label{
+  margin-left:auto;
+  display:flex;
+  gap:6px;
+  align-items:center;
+  font-size:13px;
+  color:var(--color-text-light);
+}
+
+/* On very narrow screens make actions stack cleanly */
+@media (max-width:420px){
+  .actions{align-items:flex-start;}
+  .actions .btn{flex:0 1 auto; width:auto;}
+  .actions label{margin-left:0; width:100%; justify-content:flex-start; padding-top:6px;}
+  .card .body{padding-bottom:16px;} /* extra breathing room */
+}
+
+/* styled buy button - golden/gradient to match theme */
+.btn-success{
+  background:linear-gradient(90deg,var(--color-accent),var(--color-accent-2));
+  color:#fff;
+  border:1px solid rgba(0,0,0,0.06);
+  box-shadow:0 8px 20px rgba(124,58,237,.08);
+}
+
+.btn-success:hover{
+  transform:translateY(-1px);
+  filter:brightness(.98);
+}
+
+/* compare label stays right */
+.actions label{
+  margin-left:auto;
+  display:flex;
+  gap:6px;
+  align-items:center;
+  font-size:13px;
+  color:var(--color-text-light);
+}
+
+/* small modal form adjustments */
+.modal-card .pay-field{margin-bottom:10px}
+.modal-card input[type="text"], .modal-card input[type="email"], .modal-card input[type="tel"], .modal-card input[type="password"], .modal-card select{
+  width:100%; padding:10px; border-radius:8px; border:1px solid var(--color-border);
+}
+.hero {
+    background: none;
+    color: white; /* Important: Change text color to white for contrast */
+    text-align: center;
+    padding: 120px 0; /* Increased padding for visual height */
+    min-height: 600px;
+    position: relative;
+    overflow: hidden; /* Contains the image and overlay */
+}
+
+/* 2. Add the Dark Overlay for Text Readability */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Semi-transparent dark overlay to help white text stand out */
+    background-color: rgba(0, 0, 0, 0.4); 
+    z-index: 1; 
+}
+
+/* 3. Ensure all content is above the overlay */
+.hero .container > * { 
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Text Styling (Slight adjustments for background image context) */
+.hero h2 {
+    font-family: Playfair Display, serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    margin: 0 0 16px; 
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); /* Subtle shadow for white text */
+    /* Use your reveal animation */
+    opacity: 0;
+    transform: translateY(12px);
+    animation: reveal .7s var(--ease) .05s forwards;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    color: #e2e8f0; /* Use a slightly off-white for body text */
+    font-size: 1.25rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    /* Use your reveal animation */
+    opacity: 0;
+    transform: translateY(12px);
+    animation: reveal .7s var(--ease) .18s forwards;
+}
+
+/* --- Keyframe Animation --- */
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+    /* ---------- Products ---------- */
+    section.products{padding:40px 0}
+    .products-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap}
+    .filters button{padding:9px 16px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-card);color:var(--color-text-light);cursor:pointer;font-weight:800;transition:transform .18s,box-shadow .18s,border .25s}
+    .filters button:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+    .filters button.active{background:linear-gradient(90deg,var(--color-accent),var(--color-accent-2));color:#fff;border-color:transparent}
+
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .card{background:var(--color-card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+    .card:hover{transform:translateY(-6px) scale(1.01);box-shadow:var(--shadow-md)}
+    .thumb{height:240px;overflow:hidden;background:#eef2ff;position:relative}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 6s linear,opacity .4s}
+    .card:hover .thumb img{transform:scale(1.08)}
+    /* Skeleton shimmer before image load */
+    .thumb.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,6,23,.06) 0%,rgba(255,255,255,.65) 50%,rgba(2,6,23,.06) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+    @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+    .card .body{padding:18px}
+    .brand-badge{font-size:12px;font-weight:900;color:var(--color-accent);letter-spacing:.04em}
+    .card h3{margin:8px 0 6px;font-size:18px;font-weight:800}
+    .card p{margin:0;color:var(--color-text-light);font-size:14px;min-height:40px}
+    .card .actions{display:flex;gap:10px;margin-top:16px;align-items:center}
+
+    /* Compare */
+    .compare-btn{position:fixed;right:24px;bottom:24px;z-index:1300;border-radius:14px;padding:12px 18px;background:linear-gradient(90deg,var(--color-accent),var(--color-accent-2));color:#fff;font-weight:900;box-shadow:0 18px 40px rgba(124,58,237,.25),0 12px 30px rgba(184,134,11,.25);cursor:pointer;border:none;transition:transform .2s}
+    .compare-btn:hover{transform:translateY(-2px)}
+
+    /* Compare table area expand */
+    .compare-area{margin-top:24px;overflow:hidden;max-height:0;opacity:0;transition:max-height .6s var(--ease),opacity .4s var(--ease)}
+    .compare-area.open{max-height:800px;opacity:1}
+    .table{width:100%;border-collapse:collapse;background:var(--color-card);border-radius:var(--radius);overflow:hidden}
+    .table th,.table td{border:1px solid var(--color-border);padding:14px;vertical-align:top;text-align:left}
+    .table th{background:var(--color-primary);color:#fff}
+
+    /* Contact */
+    #contact .content-row{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+    #contact .contact-form-area{flex:1;min-width:300px;padding:30px;background:var(--color-card);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+    #contact .map-area{flex:2;min-width:300px}
+    #contact .map-container{height:400px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--color-border)}
+    #contact input,#contact textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--color-border);background:var(--color-background);transition:border-color .2s,box-shadow .2s}
+    #contact input:focus,#contact textarea:focus{outline:none;border-color:var(--color-accent);box-shadow:0 0 0 3px rgba(184,134,11,.15)}
+
+    /* Footer */
+    footer{padding:40px 0;background:var(--color-primary);color:#cbd5e1;margin-top:60px}
+    footer a{color:#e2e8f0}
+
+    /* Scroll reveal utility (used across sections) */
+    .fade{opacity:0;transform:translateY(14px) scale(.98)}
+    .fade.show{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+
+    /* ------------------------------------------------ */
+    /* 🌟 NEW: Mobile Navigation/Toggle Button Styles 🌟 */
+    /* ------------------------------------------------ */
+
+    /* The Toggle Button (Hamburger) */
+    .menu-toggle {
+        display: none; /* Hidden by default on desktop/large screens */
+        padding: 8px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 10;
+        /* Using the 'icon-bar' technique to create the hamburger icon */
+        position: relative;
+        height: 30px;
+        width: 30px;
+        transition: transform .3s ease;
+    }
+
+    /* Styling for the three lines of the hamburger icon */
+    .icon-bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 4px auto;
+        background: var(--color-primary);
+        border-radius: 2px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* Change to 'X' when menu is active */
+    .menu-toggle[aria-expanded="true"] .icon-bar:nth-child(2) {
+        opacity: 0; /* Hide middle bar */
+    }
+    .menu-toggle[aria-expanded="true"] .icon-bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .menu-toggle[aria-expanded="true"] .icon-bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Responsive */
+    @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.hero h2{font-size:3.4rem} }
+    
+    @media (max-width:850px){
+        .grid{grid-template-columns:repeat(2,1fr)}
+        .hero h2{font-size:2.6rem}
+        
+        /* 1. Hide the desktop nav links and CTA */
+        nav, .nav-cta {
+            display: none;
+        }
+
+        /* 2. Show the hamburger toggle button */
+        .menu-toggle {
+            display: block;
+        }
+
+        /* 3. Mobile Menu ACTIVE State (controlled by JS adding 'menu-open' class to .nav-inner) */
+        .nav-inner.menu-open {
+            /* Ensures brand and toggle button are side-by-side */
+            flex-wrap: wrap; /* Allows the nav menu to wrap underneath */
+        }
+        
+        .nav-inner.menu-open nav {
+            display: block; /* Show the <nav> element */
+            position: absolute;
+            top: 100%; /* Position right under the header bar */
+            left: 0;
+            width: 100%;
+            background: var(--color-card);
+            box-shadow: var(--shadow-md);
+            border-top: 1px solid var(--color-border);
+            z-index: 1100; /* Below the main header but above other content */
+        }
+
+        .nav-inner.menu-open nav ul {
+            display: flex; /* Display the list */
+            flex-direction: column; /* Stack links vertically */
+            padding: 10px 24px;
+            gap: 0; /* Remove horizontal gap */
+        }
+
+        .nav-inner.menu-open nav ul li {
+            width: 100%;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .nav-inner.menu-open nav ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .nav-inner.menu-open nav a.navlink {
+            display: block; /* Make link fill the list item */
+            padding: 12px 0;
+            margin: 0;
+        }
+
+        /* Re-show CTA below the links when menu is open, if desired, or leave hidden.
+           For this example, let's keep it hidden to maintain simplicity unless you request otherwise. */
+    }
+    
+    @media (max-width:600px){
+        .grid{grid-template-columns:1fr}
+        .hero h2{font-size:2rem}
+        /* NOTE: The nav-inner rules are now primarily controlled by the 850px breakpoint */
+        .products-head{flex-direction:column;align-items:flex-start}
+        .filters{width:100%;justify-content:space-between;flex-wrap:wrap}
+        .filters button{flex-basis:48%;margin-bottom:8px}
+        .compare-btn{right:15px;bottom:15px}
+    }
+    /* Add this new block to your main <style> section */
+
+
+.hero-image{
+    width: 100%;
+
+ position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+}
+  
+  
+  .aboutt{
+        display:flex;
+        width:100%;
+        min-height:100vh;
+        
+    }
+
+    /* LEFT TEXT AREA */
+    .left{
+        width:50vw;
+        padding:60px;
+    }
+
+    .left h4{
+        color:#c27b20;
+        letter-spacing:1px;
+        margin:0 0 10px 0;
+        font-size:18px;
+    }
+
+    .left h1{
+        font-size:48px;
+        font-weight:700;
+        margin:0 0 25px 0;
+    }
+
+    .left p{
+        font-size:17px;
+        line-height:28px;
+        color:#555;
+    }
+
+    /* NUMBER BOXES */
+    .numbers{
+        display:flex;
+        margin-top:40px;
+        gap:50px;
+    }
+
+    .box h2{
+        font-size:40px;
+        color:#c27b20;
+        margin:0;
+    }
+
+    .box span{
+        font-size:16px;
+        color:#444;
+    }
+
+    /* RIGHT SIDE IMAGE */
+    .right{
+        
+        width:50vw;
+        border-radius: 20px;
+        height: 80vh;
+        background:url(about.jpg) no-repeat center/cover;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+        .container{flex-direction:column;}
+        .left, .right{width:100%;}
+        .right{height:350px;}
+    }
+
+     body{
+        margin:0;
+        padding:0;
+        font-family: Arial, Helvetica, sans-serif;
+        background:#f7f7f7;
+    }
+
+    .why-section{
+        padding:60px 20px;
+        text-align:center;
+    }
+
+    .why-section h4{
+        color:#c2874a;
+        margin:0;
+        font-size:18px;
+        letter-spacing:1px;
+    }
+
+    .why-section h1{
+        font-size:40px;
+        margin:10px 0 50px 0;
+    }
+
+    /* Cards Container */
+    .why-container{
+        max-width:1250px;
+        margin:auto;
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap:30px;
+    }
+
+    /* Each Card */
+    .why-box{
+        background:#fff;
+        padding:60px 20px;
+        border-radius:8px;
+        box-shadow:0px 0px 15px rgba(0,0,0,0.08);
+        transition:0.3s ease-in-out;
+        cursor:pointer;
+        position:relative;
+        overflow:hidden;
+    }
+
+    .icon{
+        font-size:55px;
+        color:#c2874a;
+        margin-bottom:25px;
+    }
+
+    .text{
+        font-size:22px;
+        font-weight:600;
+        color:#222;
+        transition:0.3s;
+    }
+
+    /* Hidden text on hover */
+    .hover-text{
+        font-size:18px;
+        color:#fff;
+        opacity:0;
+        transform:translateY(20px);
+        transition:0.4s;
+        padding:0 10px;
+    }
+
+    /* Hover Effects */
+    .why-box:hover{
+        background:#c2874a;
+        transform:translateY(-8px);
+    }
+
+    .why-box:hover .icon{
+        color:#fff;
+    }
+
+    .why-box:hover .text{
+        color:#fff;
+        opacity:0;
+        transform:translateY(-20px);
+    }
+
+    .why-box:hover .hover-text{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+    /* Responsive text sizes */
+    @media(max-width:600px){
+        .why-section h1{
+            font-size:30px;
+        }
+        .why-box{
+            padding:40px 10px;
+        }
+    }   
+
+  .main-container{
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  </style>
+  </head>
+  <body>
+    <header class="nav" id="siteNav" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <div class="brand"><h1>RICHFIELD CHAIRS<span></span></h1></div>
+    
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+    
+    <nav aria-label="Primary" id="primary-navigation">
+      <ul>
+        <li><a class="navlink" href="#home">Home</a></li>
+        <li><a class="navlink" href="#products">Products</a></li>
+        <li><a class="navlink" href="#brands">Categories</a></li>
+        <li><a class="navlink" href="#compare">Compare</a></li>
+        <li><a class="navlink" href="#contact">Contact</a></li>
+        <li><a class="navlink" href="#aboutus">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta"><button class="btn btn-primary" data-ripple onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request Quote</button></div>
+  </div>
+</header>
+<main id="home" class="hero">
+    <div class="hero-image">
+        <img src="chair.jpg" alt="Snow" style="width:100%;" >
+    </div>
+
+    <div class="container">
+        <h2>Mastering Comfort. Designing Performance.</h2>
+        <p>We produce various chairs of different types suiting every requirement, from kids to office to home settings. Experience the difference quality engineering makes.</p>
+        
+        <div style="margin-top: 30px; animation: reveal .7s var(--ease) .3s forwards; opacity:0; transform:translateY(12px);">
+            <a href="#products" class="btn btn-primary" role="button">
+                Shop Now
+            </a>
+        </div>
+    </div>
+</main>
+  <!-- PRODUCTS -->
+  <section id="products" class="products">
+    <div class="container">
+      <div class="products-head fade">
+        <div>
+          <h2 style="margin:0;font-weight:900;color:var(--color-primary);font-family:Playfair Display,serif">Our Current Catalogue</h2>
+          <div style="color:var(--color-text-light);font-size:14px">Browse our latest collections filtered by category.</div>
+        </div>
+        <div class="filters" role="toolbar" aria-label="Product filters">
+          <button class="filter-btn active" data-filter="all" data-ripple>ALL</button>
+          <button class="filter-btn" data-filter="OFFICES" data-ripple>Offices</button>
+          <button class="filter-btn" data-filter="HOMES" data-ripple>Homes</button>
+          <button class="filter-btn" data-filter="COMFORT" data-ripple>Comfort</button>
+          <button class="filter-btn" data-filter="LOUNGE" data-ripple>Lounge</button>
+          <button class="filter-btn" data-filter="ARMREST" data-ripple>With Armrest</button>
+          <button class="filter-btn" data-filter="NO ARMREST">Without Armrest</button>
+          <button class="filter-btn" data-filter="OTHERS" data-ripple>Others</button>
+        </div>
+      </div>
+      <div id="productGrid" class="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- BRANDS -> Categories -->
+  <section id="brands" style="padding:40px 0;">
+    <div class="container">
+      <h3 style="font-weight:900;color:var(--color-primary);font-family:Playfair Display,serif" class="fade">Our Categories</h3>
+      <div style="color:var(--color-text-light);margin-bottom:20px" class="fade">Quick intro to the product categories we offer — choose a filter to browse items.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+        <div class="fade" style="padding:18px;background:var(--color-card);border-left:4px solid var(--color-accent);border-radius:8px;box-shadow:var(--shadow-sm)"><strong style="font-size:1.1em;color:var(--color-primary)">Offices</strong><div style="color:var(--color-text-light);font-size:.95em">Executive and task chairs with ergonomic adjustments suited for office environments.</div></div>
+        <div class="fade" style="padding:18px;background:var(--color-card);border-left:4px solid var(--color-accent);border-radius:8px;box-shadow:var(--shadow-sm)"><strong style="font-size:1.1em;color:var(--color-primary)">Homes</strong><div style="color:var(--color-text-light);font-size:.95em">Comfortable chairs designed for home study, dining, and general living spaces.</div></div>
+        <div class="fade" style="padding:18px;background:var(--color-card);border-left:4px solid var(--color-accent);border-radius:8px;box-shadow:var(--shadow-sm)"><strong style="font-size:1.1em;color:var(--color-primary)">Comfort</strong><div style="color:var(--color-text-light);font-size:.95em">Plush, supportive seating focusing on long-duration comfort and lumbar support.</div></div>
+        <div class="fade" style="padding:18px;background:var(--color-card);border-left:4px solid var(--color-accent);border-radius:8px;box-shadow:var(--shadow-sm)"><strong style="font-size:1.1em;color:var(--color-primary)">Lounge</strong><div style="color:var(--color-text-light);font-size:.95em">Relaxed, stylish lounge and visitor chairs for reception and living spaces.</div></div>
+        <div class="fade" style="padding:18px;background:var(--color-card);border-left:4px solid var(--color-accent);border-radius:8px;box-shadow:var(--shadow-sm)"><strong style="font-size:1.1em;color:var(--color-primary)">With Armrest</strong><div style="color:var(--color-text-light);font-size:.95em">Chairs designed with armrests for extra support and ergonomics.</div></div>
+        <div class="fade" style="padding:18px;background:var(--color-card);border-left:4px solid var(--color-accent);border-radius:8px;box-shadow:var(--shadow-sm)"><strong style="font-size:1.1em;color:var(--color-primary)">Without Armrest</strong><div style="color:var(--color-text-light);font-size:.95em">Streamlined seats without armrests — ideal for compact spaces and task-focused setups.</div></div>
+        <div class="fade" style="padding:18px;background:var(--color-card);border-left:4px solid var(--color-accent);border-radius:8px;box-shadow:var(--shadow-sm)"><strong style="font-size:1.1em;color:var(--color-primary)">Others</strong><div style="color:var(--color-text-light);font-size:.95em">Specialty and accessory seating such as stools, kid chairs, and dynamic sit-stand solutions.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare" style="padding:40px 0;background:var(--color-card);margin-top:0;border-top:1px solid var(--color-border)">
+    <div class="container">
+      <h3 style="font-weight:900;color:var(--color-primary);font-family:Playfair Display,serif" class="fade">Compare Models</h3>
+      <div style="color:var(--color-text-light);margin-bottom:24px" class="fade">Select up to 3 chairs using the checkboxes on the product cards to compare features.</div>
+      <div id="compareArea" class="compare-area fade">
+        <div style="padding:12px;background:#f1f7ff;border-radius:8px;color:var(--color-text-light)">No items selected.</div>
+      </div>
+    </div>
+  </section>
+  
+  <div class="main-container" id="aboutus">
+  <div class="aboutt">
+
+    <!-- LEFT SIDE CONTENT -->
+    <div class="left">
+        <h4>WHO WE ARE</h4>
+        <h1>Top Office Chair Manufacturers in Karachi</h1>
+
+        <p>
+            Founded in 2010 – through 15-year efforts and struggle in the market, richfeild 
+            has been growing and expanding with continuous trials and hardships. With 
+            three-time relocation and several reforms, we have evolved into one of the 
+            leading enterprises with independent right to import and export, about 30000 
+            square meters operating buildings. The monthly output can reach more than 
+            40000 chairs. The company has more than 200 employees, half of whom come 
+            with more than three years experience.
+        </p>
+
+        <!-- COUNTER NUMBERS -->
+        <div class="numbers">
+
+            <div class="box">
+                <h2 class="counter" data-target="15">0</h2>
+                <span>Years of Exp</span>
+            </div>
+
+            <div class="box">
+                <h2 class="counter" data-target="200">0</h2>
+                <span>Invention Patents</span>
+            </div>
+
+            <div class="box">
+                <h2 class="counter" data-target="300000">0</h2>
+                <span>Own Factory (M²)</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE IMAGE -->
+    <div class="right"></div>
+
+</div>
+  </div>
+
+<section class="why-section">
+
+    <h4>WHY CHOOSE US</h4>
+    <h1>Best Office Chair Process Experience</h1>
+
+    <div class="why-container">
+
+        <!-- CARD 1 -->
+        <div class="why-box">
+            <div class="icon">💲</div>
+            <div class="text">Factory Scale & Monthly Capacity</div>
+            <div class="hover-text">
+                We produce high-capacity office chairs every month with advanced machinery.
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="why-box">
+            <div class="icon">✔️</div>
+            <div class="text">Certified Quality & Rigorous Inspection</div>
+            <div class="hover-text">
+                Every product goes through strict multi-layer testing and inspection.
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="why-box">
+            <div class="icon">🚚</div>
+            <div class="text">OEM / ODM Customization Expertise</div>
+            <div class="hover-text">
+                Full customization support for global OEM / ODM partners.
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding:40px 0;">
+    <div class="container">
+      <h3 style="font-weight:900;color:var(--color-primary);font-family:Playfair Display,serif" class="fade">Contact Our Team</h3>
+      <div class="content-row">
+        <div class="map-area fade">
+          <div style="color:var(--color-text-light);margin-bottom:12px">Shop Location: Displayed below using Geolocation API (example coordinates).</div>
+          <div class="map-container"><iframe id="gmap" src="https://maps.google.com/maps?q=34.0522,-118.2437&z=10&output=embed" style="width:100%;height:100%;border:0" loading="lazy"></iframe></div>
+          <div style="margin-top:15px;color:var(--color-text-light)"><i class="fa fa-envelope" style="color:var(--color-accent)"></i> Email: <a href="mailto:info@richfieldchairs.example">info@richfieldchairs.example</a></div>
+        </div>
+        <div class="contact-form-area fade">
+          <h4 style="margin-top:0;font-family:Playfair Display,serif">Request a Quote or Information</h4>
+          <p style="font-size:.95em;color:var(--color-text-light);margin-bottom:20px">Use the form below for bulk orders, custom specifications, or detailed inquiries.</p>
+          <form id="contactForm">
+            <div style="margin-bottom:15px"><input required placeholder="Company / Name" type="text"></div>
+            <div style="margin-bottom:15px"><input required type="email" placeholder="Email Address"></div>
+            <div style="margin-bottom:15px"><input placeholder="Phone"></div>
+            <div style="margin-bottom:15px"><textarea placeholder="Your Message or Order Details" rows="4"></textarea></div>
+            <div style="text-align:right"><button class="btn btn-primary" type="submit" data-ripple>Send Request</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer style="background-color: #1a1a1a; color: #f0f0f0; padding: 40px 20px 0;">
+    <div class="footer-top" style="display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding-bottom: 40px;">
+        
+        <div class="footer-column" style="flex: 1 1 200px;">
+            <h3>Product Categories</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">OFFICE</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">HOMES</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">COMFORT</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">LOUNGE</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">WITH ARMREST</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">WITHOUT ARMREST</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">OTHERS</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column" style="flex: 1 1 150px;">
+            <h3>Service</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">Healthy Life</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">About</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">Contact</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">Cooperation</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column subscribe-section" style="flex: 1 1 250px;">
+            <h3>Let's Keep In Touch</h3>
+            <p style="font-size: 0.9em; color: #b0b0b0;">Subscribe to receive updates, access to exclusive deals, and more...</p>
+            
+            <div style="display: flex; margin-bottom: 20px;">
+                <input type="email" placeholder="Subscribe our newsletter" style="padding: 10px; border: none; flex-grow: 1; outline: none;">
+                <button style="background-color: #383838; border: none; padding: 10px 15px; cursor: pointer;">
+                    <span style="color: white;">&#8594;</span>
+                </button>
+            </div>
+
+            <div class="social-links" style="display: flex; gap: 10px;">
+                <a href="#" style="color: #f0f0f0; font-size: 1.2em;">&#x1F4F7;</a> <a href="#" style="color: #f0f0f0; font-size: 1.2em;">&#x1F4F0;</a> <a href="#" style="color: #f0f0f0; font-size: 1.2em;">&#x2709;</a> <a href="#" style="color: #f0f0f0; font-size: 1.2em;">&#x1F4BB;</a> </div>
+        </div>
+
+    </div> <hr style="border-top: 1px solid #333; margin: 0 auto; max-width: 1200px;">
+
+    <div class="footer-middle" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; max-width: 1200px; margin: 20px auto; padding-bottom: 20px;">
+        
+        <div class="footer-logo" style="flex: 1 1 150px;">
+            <span style="font-size: 2em; font-weight: bold;">RICHFIELD CHAIRS</span><sup>&reg;</sup>
+        </div>
+
+        <div class="contact-cards" style="display: flex; flex: 2 1 400px; justify-content: flex-end; gap: 30px;">
+            
+            <div class="contact-email" style="display: flex; align-items: center; gap: 10px;">
+                <span style="background-color: #9f7e53; padding: 10px; border-radius: 50%;">
+                    <span style="color: white;">&#x2709;</span> </span>
+                <div>
+                    <div style="font-size: 0.9em; color: #b0b0b0;">Send Email</div>
+                    <a href="mailto:admin@richfieldchairs.com" style="color: #f0f0f0; text-decoration: none;">admin@richfieldchairs.com</a>
+                </div>
+            </div>
+
+            <div class="contact-phone" style="display: flex; align-items: center; gap: 10px;">
+                <span style="background-color: #9f7e53; padding: 10px; border-radius: 50%;">
+                    <span style="color: white;">&#x260E;</span> </span>
+                <div>
+                    <div style="font-size: 0.9em; color: #b0b0b0;">Have any Questions?</div>
+                    <div style="color: #f0f0f0;">+92 3123456789</div>
+                </div>
+            </div>
+        </div>
+        
+    </div> <div class="footer-bottom" style="border-top: 1px solid #333; padding: 15px 0; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap;">
+        <div class="copyright" style="font-size: 0.8em; color: #b0b0b0;">
+            Copyright © RICHFIELD CHAIRS.
+        </div>
+    </div> <a href="https://wa.me/yourphonenumber" style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; border-radius: 50%; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; font-size: 2em; text-decoration: none; z-index: 100;">
+        &#x1F4AC;
+    </a>
+</footer>
+  <!-- floating compare -->
+  <button class="compare-btn" id="openCompare"><i class="fa fa-table"></i> COMPARE</button>
+
+  <!-- product detail modal -->
+  <div id="modalRoot" aria-live="polite"></div>
+   <script>
+  /* ---------------- DATA ---------------- */
+const chairs = [
+    // Updated chair objects with a dedicated 'colors' array and specific default 'Colour'
+    {
+        id: 'c1',
+        brand: 'OFFICES',
+        name: 'Ergo Executive | RICHFIELD CHAIRS',
+        price: '$249',
+        img: 'https://images.unsplash.com/photo-1641794008048-d863bb4a23d3?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=327',
+        short: 'High-back leather executive with multi-tilt and lumbar support.',
+        colors: ['Midnight Black', 'Espresso Brown', 'Stone Grey'],
+        details: {
+            Material: 'Leather & Steel',
+            Warranty: '5 Years',
+            Weight: '22 kg',
+            Size: 'XL',
+            Colour: 'Midnight Black'
+        }
+    },
+    {
+        id: 'c2',
+        brand: 'OFFICES',
+        name: 'Mesh Comfort | RICHFIELD CHAIRS',
+        price: '$199',
+        img: 'https://images.unsplash.com/photo-1700168333927-023e01cc748f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=387',
+        short: 'Breathable mesh back with adjustable lumbar support.',
+        colors: ['Ocean Blue', 'Charcoal Grey', 'Arctic White'],
+        details: {
+            Material: 'Mesh & Nylon',
+            Warranty: '4 Years',
+            Weight: '16 kg',
+            Size: 'Large',
+            Colour: 'Charcoal Grey'
+        }
+    },
+    {
+        id: 'c3',
+        brand: 'OFFICES',
+        name: 'Classic Leather | RICHFIELD CHAIRS',
+        price: '$149',
+        img: 'https://plus.unsplash.com/premium_photo-1671656349007-0c41dab52c96?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=387',
+        short: 'Compact task chair for small workspaces.',
+        colors: ['Classic Tan', 'Jet Black'],
+        details: {
+            Material: 'Leather & Steel',
+            Warranty: '3 Years',
+            Weight: '12 kg',
+            Size: 'Standard',
+            Colour: 'Classic Tan'
+        }
+    },
+    {
+        id: 'c4',
+        brand: 'OFFICES',
+        name: 'Executive Recliner | RICHFIELD CHAIRS',
+        price: '$219',
+        img: 'https://ak1.ostkcdn.com/images/products/is/images/direct/f24bb6d6cdef2f4b3e8fa15258ca9edcd6ba060c/HomCom-Faux-Leather-Adjustable-Manual-Swivel-Base-Recliner-Chair-with-Comfortable-and-Relaxing-Footrest.jpg?impolicy=medium&imwidth=348',
+        short: 'Advanced adjustments for posture and long-hours comfort.',
+        colors: ['Fabric Grey', 'Velvet Blue'],
+        details: {
+            Material: 'Soft fabric, leather & Aluminum',
+            Warranty: '5 Years',
+            Weight: '18 kg',
+            Size: 'Large',
+            Colour: 'Fabric Grey'
+        }
+    },
+    {
+        id: 'c5',
+        brand: 'HOMES',
+        name: 'Home Classic | RICHFIELD CHAIRS',
+        price: '$119',
+        img: 'https://images.unsplash.com/photo-1745311924749-7e0c89a20ce6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=436',
+        short: 'Classy design with a modern touch.',
+        colors: ['Forest Green', 'Cream Beige'],
+        details: {
+            Material: 'Soft fabric & Wood',
+            Warranty: '3 Years',
+            Weight: '13 kg',
+            Size: 'Standard',
+            Colour: 'Cream Beige'
+        }
+    },
+    {
+        id: 'c6',
+        brand: 'HOMES',
+        name: 'Home Leather | RICHFIELD CHAIRS',
+        price: '$99',
+        img: 'https://images.unsplash.com/photo-1704697475962-d5a4aeea2dc8?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=327',
+        short: 'Quality leather with a baby-like softness.',
+        colors: ['Slate Grey', 'Wine Red'],
+        details: {
+            Material: 'Fabric & Wood',
+            Warranty: '2 Years',
+            Weight: '9 kg',
+            Size: 'Standard',
+            Colour: 'Slate Grey'
+        }
+    },
+    {
+        id: 'c7',
+        brand: 'HOMES',
+        name: 'Lounge Class | RICHFIELD CHAIRS',
+        price: '$169',
+        img: 'https://images.unsplash.com/photo-1601366533287-5ee4c763ae4e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=388',
+        short: 'Compact lounge chair with a footrest as well.',
+        colors: ['Emerald Green', 'Royal Blue', 'Deep Purple'],
+        details: {
+            Material: 'Velvet & Wood',
+            Warranty: '3 Years',
+            Weight: '17 kg',
+            Size: 'Large',
+            Colour: 'Deep Purple'
+        }
+    },
+    {
+        id: 'c8',
+        brand: 'HOMES',
+        name: 'Task Chair | RICHFIELD CHAIRS',
+        price: '$89',
+        img: 'https://m.media-amazon.com/images/I/81yWiUlTKyL._AC_SL1500_.jpg',
+        short: 'Minimalist task chair for modern homes.',
+        colors: ['Pearl White', 'Coral Pink'],
+        details: {
+            Material: 'Plastic & softy fabric',
+            Warranty: '2 Years',
+            Weight: '8 kg',
+            Size: 'Standard',
+            Colour: 'Pearl White'
+        }
+    },
+    {
+        id: 'c9',
+        brand: 'COMFORT',
+        name: 'Recliner Plus | RICHFIELD CHAIRS',
+        price: '$199',
+        img: 'https://m.media-amazon.com/images/I/716vDleIWbL.AC_SY300_SX300_QL70_FMwebp.jpg',
+        short: 'Suitable for the longer sit.',
+        colors: ['Heather Grey', 'Maroon Red'],
+        details: {
+            Material: 'Foam & Fabric',
+            Warranty: '4 Years',
+            Weight: '19 kg',
+            Size: 'Large',
+            Colour: 'Heather Grey'
+        }
+    },
+    {
+        id: 'c10',
+        brand: 'COMFORT',
+        name: 'Soft Lounge | RICHFIELD CHAIRS',
+        price: '$179',
+        img: 'https://images.unsplash.com/photo-1579656381229-15bdb188da49?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=387',
+        short: 'Soft arm cushions and deep-seat design.',
+        colors: ['Oatmeal', 'Terra Cotta'],
+        details: {
+            Material: 'Foam & fabric',
+            Warranty: '3 Years',
+            Weight: '17 kg',
+            Size: 'Large',
+            Colour: 'Oatmeal'
+        }
+    },
+    {
+        id: 'c11',
+        brand: 'COMFORT',
+        name: 'Comfort Active | RICHFIELD CHAIRS',
+        price: '$149',
+        img: 'https://i5.walmartimages.com/seo/Accent-Chairs-Single-Linen-Lounge-Reading-Armchair-with-Solid-Wood-Frame-Mid-Century-Modern-Easy-Assembly-Arm-Chairs-for-Living-Room-Beige_eda1e56b-6985-4699-a1a2-0ee47b4a1da9.8468df0a8ab62f4878f2f0714b95f668.jpeg',
+        short: 'Active seating with soft back for movement.',
+        colors: ['Sand Beige', 'Light Grey'],
+        details: {
+            Material: 'Foam, Wood & Fabric',
+            Warranty: '3 Years',
+            Weight: '12 kg',
+            Size: 'Standard',
+            Colour: 'Sand Beige'
+        }
+    },
+    {
+        id: 'c12',
+        brand: 'COMFORT',
+        name: 'Relax Zone | RICHFIELD CHAIRS',
+        price: '$229',
+        img: 'https://m.media-amazon.com/images/I/71y+KO+DnzL._AC_SL1500_.jpg',
+        short: 'Perfect after a long work to take rest.',
+        colors: ['Dark Teal', 'Cognac'],
+        details: {
+            Material: 'Leatherette & Foam',
+            Warranty: '4 Years',
+            Weight: '23 kg',
+            Size: 'XL',
+            Colour: 'Dark Teal'
+        }
+    },
+    {
+        id: 'c13',
+        brand: 'LOUNGE',
+        name: 'Lounge Visitor | RICHFIELD CHAIRS',
+        price: '$129',
+        img: 'https://cityusedofficefurniture.co.uk/wp-content/uploads/2024/06/74922467-52de-405e-a517-85714a1362c1.jpg',
+        short: 'Sleek cantilever lounge seat for a wide area.',
+        colors: ['Sky Blue', 'Mint Green'],
+        details: {
+            Material: 'Fabric, foam & wood.',
+            Warranty: '3 Years',
+            Weight: '11 kg',
+            Size: 'Standard',
+            Colour: 'Sky Blue'
+        }
+    },
+    {
+        id: 'c14',
+        brand: 'LOUNGE',
+        name: 'Lounge Relax | RICHFIELD CHAIRS',
+        price: '$159',
+        img: 'https://cdn.shopify.com/s/files/1/1289/6223/products/Pacini-e-Cappellini-Cognac-Tan-Leather-Relax-Lounge-Chair_2048x.jpg?v=1530790676',
+        short: 'Good for the rest or for relaxing.',
+        colors: ['Mustard Yellow', 'Forest Green'],
+        details: {
+            Material: 'Velvet & Foam',
+            Warranty: '3 Years',
+            Weight: '15 kg',
+            Size: 'Large',
+            Colour: 'Mustard Yellow'
+        }
+    },
+    {
+        id: 'c15',
+        brand: 'LOUNGE',
+        name: 'Luxury Seat | RICHFIELD CHAIRS',
+        price: '$199',
+        img: 'https://s3-us-west-2.amazonaws.com/speedybrandimages/tmp_d1ba95a3-d770-467a-9326-91e0afef6775.webp',
+        short: 'Modular lounge pieces suitable for breakout spaces.',
+        colors: ['Warm Taupe', 'Silver Metallic'],
+        details: {
+            Material: 'Fabric & Wood',
+            Warranty: '4 Years',
+            Weight: '20 kg',
+            Size: 'Large',
+            Colour: 'Warm Taupe'
+        }
+    },
+    {
+        id: 'c16',
+        brand: 'LOUNGE',
+        name: 'Classic Relax | RICHFIELD CHAIRS',
+        price: '$139',
+        img: 'https://www.aworldoffurniture.co.uk/cdn/shop/products/SuttonRetroRelaxChair-MilanSteelCover3_1200x630.jpg?v=1737558249',
+        short: 'Classy for the lounge for a gathering of people.',
+        colors: ['Soft Pink', 'Sky Blue'],
+        details: {
+            Material: 'Fabric & Foam',
+            Warranty: '2 Years',
+            Weight: '12 kg',
+            Size: 'Standard',
+            Colour: 'Soft Pink'
+        }
+    },
+    {
+        id: 'c17',
+        brand: 'ARMREST',
+        name: 'Luxury Armchair | RICHFIELD CHAIRS',
+        price: '$159',
+        img: 'https://cdn02.plentymarkets.com/vji7b8phcm0f/item/images/122461/full/Casa-Padrino-Luxus-Sessel-Silber---Lila---Kupfer-80-x-80-x-H--90-cm-Moderner-Wohnzimmer-Sessel-Luxus-Wohnzimmer-Moebel-122461_3.JPG',
+        short: 'Adjustable armrests with height and pivot control.',
+        colors: ['Metallic Silver', 'Royal Gold'],
+        details: {
+            Material: 'Aluminum',
+            Warranty: '4 Years',
+            Weight: '14 kg',
+            Size: 'Standard',
+            Colour: 'Metallic Silver'
+        }
+    },
+    {
+        id: 'c18',
+        brand: 'ARMREST',
+        name: 'Armrest Cozy | RICHFIELD CHAIRS',
+        price: '$139',
+        img: 'https://mobileimages.lowes.com/productimages/a3e03f2b-0bc6-4f06-aa94-e87b97873c3b/69622808.jpeg?size=pdhz',
+        short: 'Soft padded armrests for added comfort.',
+        colors: ['Warm Red', 'Deep Blue'],
+        details: {
+            Material: 'Fabric & Foam',
+            Warranty: '3 Years',
+            Weight: '13 kg',
+            Size: 'Standard',
+            Colour: 'Warm Red'
+        }
+    },
+    {
+        id: 'c19',
+        brand: 'ARMREST',
+        name: 'Luxury Armchair PLUS| RICHFIELD CHAIRS',
+        price: '$249',
+        img: 'https://www.yiassu.com/wp-content/uploads/2023/03/italian-handmade-design-armchair-Office-Arm-Lounge-Chair-Accent-Nordic-Floor-Luxury-Designer-Living-Room-Chairs-Mobile-Modern-Fauteuil-Home-YIASSU-shop-online.png',
+        short: 'Premium leather seat with robust arm supports.',
+        colors: ['Cream Leather', 'Black Leather'],
+        details: {
+            Material: 'Leather & Steel',
+            Warranty: '5 Years',
+            Weight: '21 kg',
+            Size: 'XL',
+            Colour: 'Cream Leather'
+        }
+    },
+    {
+        id: 'c20',
+        brand: 'ARMREST',
+        name: 'Relax Pro | RICHFIELD CHAIRS',
+        price: '$109',
+        img: 'https://images.thdstatic.com/productImages/1cf2773a-b1f0-4f5e-9162-7ccd3ee55b85/svn/midnight-fujiiryoki-massage-chairs-cyber-relax-pro-64_1000.jpg',
+        short: 'Visitor chair with fixed armrests and soft fabric.',
+        colors: ['Ash Grey', 'Dark Brown'],
+        details: {
+            Material: 'Fabric & foam',
+            Warranty: '3 Years',
+            Weight: '12 kg',
+            Size: 'Standard',
+            Colour: 'Ash Grey'
+        }
+    },
+    // *** FILTER FIX: Standardized 'brand' to 'NO ARMREST' for consistent filtering ***
+    {
+        id: 'c21',
+        brand: 'NO ARMREST',
+        name: 'Traditional Chair | RICHFIELD CHAIRS',
+        price: '$79',
+        img: 'https://www.superindus.com/cdn/shop/files/Artboard_10_cb62180d-edc0-45e6-b911-7fa362ff0087.jpg?v=1730092525',
+        short: 'Slim, armless task chair for the relief.',
+        colors: ['Plain Black', 'Plain White'],
+        details: {
+            Material: 'Plastic',
+            Warranty: '2 Years',
+            Weight: '7 kg',
+            Size: 'Standard',
+            Colour: 'Plain Black'
+        }
+    },
+    {
+        id: 'c22',
+        brand: 'NO ARMREST',
+        name: 'Simple Office | RICHFIELD CHAIRS',
+        price: '$69',
+        img: 'https://archipro.co.nz/images/cdn-images/width%3D3840%2Cquality%3D80/images/s1/product/ergonomic-chairs/brio-ii-chair-seating-31130724958392.png/eyJlZGl0cyI6W3sidHlwZSI6InpwY2YiLCJvcHRpb25zIjp7ImJveFdpZHRoIjo1MDAsImJveEhlaWdodCI6NTAwLCJ6b29tV2lkdGgiOjc1MCwic2Nyb2xsUG9zWCI6NTAsInNjcm9sbFBvc1kiOjUwLCJiYWNrZ3JvdW5kIjoicmdiKDI1NSwyNTUsMjU1KSIsImZpbHRlciI6MH19XSwicXVhbGl0eSI6ODd9',
+        short: 'Lightweight armless study chair for adults in offices or in a professional spaces.',
+        colors: ['Pastel Green', 'Light Blue'],
+        details: {
+            Material: 'Plastic & Fabric',
+            Warranty: '2 Years',
+            Weight: '6 kg',
+            Size: 'Kids',
+            Colour: 'Light Blue'
+        }
+    },
+    {
+        id: 'c23',
+        brand: 'NO ARMREST',
+        name: 'Minimalist Seat | RICHFIELD CHAIRS',
+        price: '$99',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiLDKsApsyk0RO07Lw_En0_ymMGioeYMT9QA&s',
+        short: 'Armless compact design suitable for cafes and studios.',
+        colors: ['Off White', 'Navy Blue'],
+        details: {
+            Material: 'Fabric & Wood',
+            Warranty: '3 Years',
+            Weight: '10 kg',
+            Size: 'Standard',
+            Colour: 'Navy Blue'
+        }
+    },
+    {
+        id: 'c24',
+        brand: 'NO ARMREST',
+        name: 'Simple Chair | RICHFIELD CHAIRS',
+        price: '$89',
+        img: 'https://5.imimg.com/data5/SELLER/Default/2022/11/AM/XC/DX/7745226/metro-leatherette-norton-visitor-study-chair-1000x1000.jpg',
+        short: 'Breathable armless mesh chair for task work.',
+        colors: ['Slate Grey', 'Red Mesh'],
+        details: {
+            Material: 'Fabric & plastic',
+            Warranty: '3 Years',
+            Weight: '11 kg',
+            Size: 'Standard',
+            Colour: 'Slate Grey'
+        }
+    },
+    {
+        id: 'c25',
+        brand: 'OTHERS',
+        name: 'Special Edition | RICHFIELD CHAIRS',
+        price: '$59',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvPIlS9ZgMIlDuPp7kon4p30uxlEz6hRgQ0puWc5ds169c--uG_bruKaNL8MRO7B92yKI&usqp=CAU',
+        short: 'Classy looks that are especially designed for you guys.',
+        colors: ['Gold Trim', 'Silver Trim'],
+        details: {
+            Material: 'Soft Foam & Wood',
+            Warranty: '2 Years',
+            Weight: '5 kg',
+            Size: 'One Size',
+            Colour: 'Gold Trim'
+        }
+    },
+    {
+        id: 'c26',
+        brand: 'OTHERS',
+        name: 'Folding Comfort | RICHFIELD CHAIRS',
+        price: '$49',
+        img: 'https://i5.walmartimages.com/seo/Mainstays-Premium-Resin-Folding-Chair-4-Pack-White_e46c6139-0982-4d21-8c80-94a7241eee80.1bfe0624eb86afe6ace0c8f56da4899a.jpeg',
+        short: 'Adjustable chair that you must have.',
+        colors: ['White Plastic', 'Black Plastic'],
+        details: {
+            Material: 'Steel',
+            Warranty: '1 Year',
+            Weight: '4 kg',
+            Size: 'Kids',
+            Colour: 'White Plastic'
+        }
+    },
+    {
+        id: 'c27',
+        brand: 'OTHERS',
+        name: 'Traditional One | RICHFIELD CHAIRS',
+        price: '$79',
+        img: 'https://modeneseinteriors.com/uploads/2020/06/25-traditional-white-lacquered-luxury-classic-italian-chair-with-arms-elegant-dining-room-ideas-best-quality-furniture.jpg',
+        short: 'Classic chair with a traditional touch.',
+        colors: ['Dark Wood', 'Mahogany'],
+        details: {
+            Material: 'Metal & Plastic',
+            Warranty: '2 Years',
+            Weight: '9 kg',
+            Size: 'Standard',
+            Colour: 'Dark Wood'
+        }
+    },
+    {
+        id: 'c28',
+        brand: 'OTHERS',
+        name: 'Outdoor One | RICHFIELD CHAIRS',
+        price: '$89',
+        img: 'https://i5.walmartimages.com/seo/Patio-Chairs-Set-of-4-Lawn-Chairs-Outdoor-Dining-Chairs-Polyester-Fabric-Gray_1d9d7991-b1d4-4b6b-b4d8-50efb4356295.b650ba8a334f958e5529f8b514b61044.jpeg',
+        short: 'Alternative posture chair to relieve lower back strain.',
+        colors: ['Weathered Grey', 'Deep Green'],
+        details: {
+            Material: 'Foam & Steel',
+            Warranty: '2 Years',
+            Weight: '8 kg',
+            Size: 'One Size',
+            Colour: 'Weathered Grey'
+        }
+    }
+];
+
+/* ---------------- Utilities & DOM ---------------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const grid = $('#productGrid');
+const compareArea = $('#compareArea');
+
+// Ripple on buttons with [data-ripple]
+document.addEventListener('click', e => {
+    const t = e.target.closest('[data-ripple]');
+    if (!t) return;
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const rect = t.getBoundingClientRect();
+    const d = Math.max(rect.width, rect.height);
+    r.style.width = r.style.height = d + 'px';
+    r.style.left = (e.clientX - rect.left - d / 2) + 'px';
+    r.style.top = (e.clientY - rect.top - d / 2) + 'px';
+    t.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+});
+
+// Sticky nav shrink on scroll
+const nav = $('#siteNav');
+let lastY = 0;
+addEventListener('scroll', () => {
+    const y = scrollY;
+    nav.classList.toggle('shrink', y > 8 && y > lastY);
+    lastY = y
+});
+
+// IntersectionObserver for fade-in
+const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+        if (en.isIntersecting) {
+            en.target.classList.add('show');
+            io.unobserve(en.target);
+        }
+    })
+}, {
+    threshold: .15
+});
+
+function hookReveals() {
+    $$('.fade').forEach(el => io.observe(el));
+}
+
+// Render product cards
+function renderProducts() {
+    grid.innerHTML = '';
+    chairs.forEach(ch => {
+        const div = document.createElement('div');
+        div.className = 'card fade';
+        div.dataset.brand = ch.brand;
+        div.tabIndex = 0;
+        div.innerHTML = `
+      <div class="thumb skeleton"><img src="${ch.img}" alt="${ch.name}" loading="lazy"></div>
+      <div class="body">
+        <div class="brand-badge">${ch.brand}</div>
+        <h3>${ch.name}</h3>
+        <p>${ch.short}</p>
+        <div class="actions">
+          <button class="btn btn-primary" data-action="view" data-id="${ch.id}" data-ripple>View Details</button>
+          <button class="btn btn-outline" data-action="download" data-id="${ch.id}" title="Download Spec .doc" data-ripple><i class="fa fa-download"></i></button>
+          <button class="btn btn-success" data-action="buy" data-id="${ch.id}" data-ripple><i class="fa fa-shopping-cart"></i> Buy Now</button>
+          <label style="margin-left:auto;font-size:13px;color:var(--color-text-light);display:flex;align-items:center;gap:6px"><input type="checkbox" class="cmp" value="${ch.id}"> Compare</label>
+        </div>
+      </div>`;
+        // skeleton off on image load
+        const img = div.querySelector('img');
+        const frame = div.querySelector('.thumb');
+        img.addEventListener('load', () => frame.classList.remove('skeleton'));
+        grid.appendChild(div);
+    });
+    hookReveals();
+}
+renderProducts();
+
+// Filters
+$$('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+    $$('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    $$('#productGrid .card').forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.brand === f) ? 'block' : 'none'
+    });
+}));
+
+// Compare logic
+function updateCompare() {
+    const selected = Array.from($$('.cmp:checked')).map(i => i.value);
+    if (selected.length === 0) {
+        compareArea.classList.remove('open');
+        compareArea.innerHTML = '<div style="padding:12px;background:#f1f7ff;border-radius:8px;color:var(--color-text-light)">No items selected.</div>';
+        return;
+    }
+    if (selected.length > 3) {
+        compareArea.classList.add('open');
+        compareArea.innerHTML = '<div style="padding:12px;background:#fef3c7;border-radius:8px;color:#92400e;border:1px solid #fcd34d">Maximum 3 items allowed for comparison. Please uncheck an item.</div>';
+        const last = $(`.cmp[value="${selected[selected.length - 1]}"]`);
+        if (last) last.checked = false;
+        return;
+    }
+    const items = chairs.filter(c => selected.includes(c.id));
+    // Use the default 'Colour' from details for comparison table
+    const keys = ['price', 'short', 'Material', 'Warranty', 'Weight', 'Size', 'Colour'];
+    let html = '<div style="overflow-x:auto"><table class="table"><thead><tr><th style="width:150px">Feature</th>' + items.map(i => `<th>${i.name}<br><small style="color:var(--color-text-light)">${i.brand}</small></th>`).join('') + '</tr></thead><tbody>';
+    keys.forEach(k => {
+        const label = k.replace(/([A-Z])/g, ' $1');
+        html += `<tr><th>${label.charAt(0).toUpperCase() + label.slice(1)}</th>`;
+        items.forEach(it => {
+            const val = it[k] || it.details[k] || 'N/A';
+            html += `<td>${val}</td>`;
+        });
+        html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    compareArea.innerHTML = html;
+    compareArea.classList.add('open');
+}
+document.addEventListener('change', e => {
+    if (e.target.classList.contains('cmp')) updateCompare();
+});
+$('#openCompare').addEventListener('click', () => {
+    $('#compare').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+});
+
+// Geolocation map
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos => {
+        const {
+            latitude: lat,
+            longitude: lon
+        } = pos.coords;
+        const g = $('#gmap');
+        g.src = `https://maps.google.com/maps?q=${lat},${lon}&z=14&output=embed`;
+    }, () => {});
+}
+
+// Modal + doc download with animation (existing)
+function showModal(ch) {
+    const root = $('#modalRoot');
+    const shell = document.createElement('div');
+    shell.innerHTML = `<div class="modal-wrap" style="position:fixed;inset:0;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;z-index:1400;opacity:0;transition:opacity .25s var(--ease)">
+    <div class="modal-card" style="width:min(900px,95%);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 120px rgba(7,20,48,.4);display:flex;flex-wrap:wrap;transform:translateY(14px) scale(.98);transition:transform .35s var(--ease)">
+      <div style="flex:1;min-width:280px;background:#f3f4f6"><img src="${ch.img}" alt="${ch.name}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div style="flex:1;padding:25px;min-width:260px">
+        <h2 style="margin:0 0 6px;font-family:Playfair Display,serif">${ch.name}</h2>
+        <div style="color:var(--color-accent);margin-bottom:15px;font-weight:700">${ch.brand} • ${ch.price}</div>
+        <p style="color:var(--color-text-light)">${ch.short}</p>
+        <h4 style="margin-top:20px">Detailed Features</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px">${Object.entries(ch.details).map(([k, v]) => `<li style="background:#f8fafc;padding:8px;border-radius:8px"><strong>${k}:</strong> ${v}</li>`).join('')}</ul>
+        <div style="margin-top:25px;display:flex;gap:10px;justify-content:flex-end">
+          <button id="dlSpec" class="btn btn-primary" data-ripple><i class="fa fa-download"></i> Download Spec .doc</button>
+          <button id="closeModal" class="btn btn-outline" data-ripple>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+    root.appendChild(shell);
+    requestAnimationFrame(() => {
+        const wrap = shell.querySelector('.modal-wrap');
+        const card = shell.querySelector('.modal-card');
+        wrap.style.opacity = '1';
+        card.style.transform = 'none';
+    });
+    shell.addEventListener('click', e => {
+        if (e.target.id === 'closeModal' || e.target.classList.contains('modal-wrap')) closeModal(shell);
+    });
+    shell.querySelector('#dlSpec').addEventListener('click', () => downloadDoc(ch));
+}
+
+function closeModal(shell) {
+    const wrap = shell.querySelector('.modal-wrap');
+    const card = shell.querySelector('.modal-card');
+    wrap.style.opacity = '0';
+    card.style.transform = 'translateY(14px) scale(.98)';
+    setTimeout(() => shell.remove(), 220);
+}
+
+function downloadDoc(ch) {
+    const doc = `<!doctype html><html><head><meta charset='utf-8'><title>${ch.name} Specifications</title></head><body><h1>${ch.name} - Detailed Specifications</h1><p><strong>Category:</strong> ${ch.brand}</p><p><strong>Price:</strong> ${ch.price}</p><p>${ch.short}</p><h3>Detailed Features</h3><ul>${Object.entries(ch.details).map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}</ul><p>— End of Document —</p></body></html>`;
+    const blob = new Blob([doc], {
+        type: 'application/msword'
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${ch.name.replace(/\s+/g,'_')}_Features.doc`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+}
+function showPaymentModal(ch) {
+    const root = $('#modalRoot');
+    const shell = document.createElement('div');
+
+    const colorOptions = ch.colors.map(color => `<option value="${color}">${color}</option>`).join('');
+
+    shell.innerHTML = `
+    <div class="modal-wrap" style="position:fixed;inset:0;background:rgba(2,6,23,.6);display:flex;align-items:center;justify-content:center;z-index:1400;opacity:0;transition:opacity .25s var(--ease)">
+      <div class="modal-card" style="width:min(720px,96%);background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 40px 120px rgba(7,20,48,.4);transform:translateY(14px) scale(.98);transition:transform .35s var(--ease)">
+        <div style="padding:18px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--color-border)">
+          <div style="flex:1">
+            <h3 style="margin:0;font-family:Playfair Display,serif">${ch.name}</h3>
+            <div style="color:var(--color-accent);font-weight:700">${ch.brand} • ${ch.price}</div>
+          </div>
+          <div style="text-align:right"><button id="closePay" class="btn btn-outline" data-ripple>Close</button></div>
+        </div>
+
+        <div id="modalContent" style="display:grid;grid-template-columns:1fr;gap:16px;padding:18px; max-height: 75vh; overflow-y: auto;">
+          <div style="padding-bottom:10px;border-bottom:1px solid var(--color-border)">
+            <label for="chair_color" style="display:block;margin-bottom:8px;font-weight:600; font-size: 1.25em; color: #1f2937;">Select Color</label>
+            <select id="chair_color" name="chair_color" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--color-border);font-size:16px">
+              ${colorOptions}
+            </select>
+          </div>
+
+          <h3 style="margin:0; font-weight: 700; font-size: 1.25em; color: #1f2937; padding-top: 10px; border-top: 1px solid var(--color-border)">Choose Payment Method</h3>
+
+          <div id="payOptions" style="display:flex;gap:10px;align-items:center">
+            <label data-method="paypal" class="pay-option active" style="flex:1;text-align:center;padding:12px 0;border-radius:8px;border:1px solid var(--color-primary);cursor:pointer;transition:all .2s;background:#f3f4f6">
+              <input type="radio" name="payMethod" value="paypal" checked style="margin-right:8px;vertical-align:middle;"> PayPal
+            </label>
+            <label data-method="card" class="pay-option" style="flex:1;text-align:center;padding:12px 0;border-radius:8px;border:1px solid #d1d5db;cursor:pointer;transition:all .2s">
+              <input type="radio" name="payMethod" value="card" style="margin-right:8px;vertical-align:middle;"> Credit / Debit
+            </label>
+            <label data-method="atm" class="pay-option" style="flex:1;text-align:center;padding:12px 0;border-radius:8px;border:1px solid #d1d5db;cursor:pointer;transition:all .2s">
+              <input type="radio" name="payMethod" value="atm" style="margin-right:8px;vertical-align:middle;"> ATM Card
+            </label>
+          </div>
+
+          <form id="payForm" style="display:block">
+            <div class="pay-section" data-method="paypal" style="display:block; padding:15px; border:1px solid #d1d5db; border-radius:8px; background:#f9fafb;">
+              <label style="display:block;margin-bottom:8px;font-weight:600">PayPal Email</label>
+              <input name="paypal_email" type="email" placeholder="you@paypal.com" style="width:100%;padding:10px;border-radius:6px;border:1px solid var(--color-border);" />
+            </div>
+
+            <div class="pay-section" data-method="card" style="display:none; padding:15px; border:1px solid #d1d5db; border-radius:8px; background:#f9fafb;">
+              <label style="display:block;margin-bottom:6px;font-weight:600">Cardholder Name</label>
+              <input name="card_name" type="text" placeholder="Name on card" style="width:100%;padding:10px;border-radius:6px;border:1px solid var(--color-border);" />
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <input name="card_number" type="text" placeholder="Card number (16 digits)" maxlength="19" style="flex:2;padding:10px;border-radius:6px;border:1px solid var(--color-border);" />
+                <input name="card_exp" type="text" placeholder="MM/YY" maxlength="5" style="flex:1;padding:10px;border-radius:6px;border:1px solid var(--color-border);" />
+                <input name="card_cvv" type="text" placeholder="CVV" maxlength="4" style="width:80px;padding:10px;border-radius:6px;border:1px solid var(--color-border);" />
+              </div>
+            </div>
+
+            <div class="pay-section" data-method="atm" style="display:none; padding:15px; border:1px solid #d1d5db; border-radius:8px; background:#f9fafb;">
+              <label style="display:block;margin-bottom:6px;font-weight:600">ATM / Debit Card Number</label>
+              <input name="atm_number" type="text" placeholder="Card number (16 digits)" maxlength="19" style="width:100%;padding:10px;border-radius:6px;border:1px solid var(--color-border);" />
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <input name="atm_holder" type="text" placeholder="Name on Card" style="flex:1;padding:10px;border-radius:6px;border:1px solid var(--color-border);"/>
+                <input name="atm_exp" type="text" placeholder="MM/YY" maxlength="5" style="width:100px;padding:10px;border-radius:6px;border:1px solid var(--color-border);" />
+              </div>
+            </div>
+
+            <div style="text-align:right;margin-top:10px">
+              <button type="submit" class="btn btn-primary" data-ripple>Process Payment</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>`;
+
+    root.appendChild(shell);
+    requestAnimationFrame(() => {
+        const wrap = shell.querySelector('.modal-wrap');
+        const card = shell.querySelector('.modal-card');
+        wrap.style.opacity = '1';
+        card.style.transform = 'none';
+    });
+
+    shell.addEventListener('click', e => {
+        if (e.target.id === 'closePay' || e.target.classList.contains('modal-wrap')) closeModal(shell);
+    });
+
+    const payOptions = shell.querySelectorAll('.pay-option');
+    payOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            const val = option.dataset.method;
+            payOptions.forEach(opt => {
+                opt.classList.remove('active');
+                opt.style.borderColor = '#d1d5db';
+                opt.style.background = '#fff';
+            });
+            option.classList.add('active');
+            option.style.borderColor = 'var(--color-primary)';
+            option.style.background = '#f3f4f6';
+            shell.querySelectorAll('.pay-section').forEach(sec => sec.style.display = sec.dataset.method === val ? 'block' : 'none');
+        });
+    });
+
+    const payForm = shell.querySelector('#payForm');
+    payForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        showConfirmBox(shell, ch);
+    });
+}
+
+// ✅ Confirm box inside modal
+function showConfirmBox(shell, ch) {
+    const confirmBox = document.createElement('div');
+    confirmBox.innerHTML = `
+      <div style="position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:2000;">
+        <div style="background:white;padding:24px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center;max-width:320px;">
+          <h3 style="margin:0 0 12px;font-size:1.25em;">Confirm Payment</h3>
+          <p style="color:#374151;margin-bottom:18px;">Are you sure you want to confirm your order?</p>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button id="confirmYes" class="btn btn-primary">Yes</button>
+            <button id="confirmNo" class="btn btn-outline">No</button>
+          </div>
+        </div>
+      </div>`;
+
+    document.body.appendChild(confirmBox);
+
+    confirmBox.querySelector('#confirmNo').onclick = () => confirmBox.remove();
+
+    confirmBox.querySelector('#confirmYes').onclick = () => {
+        confirmBox.remove();
+        const payForm = shell.querySelector('#payForm');
+        const selectedColor = payForm.querySelector('#chair_color').value;
+        const chosen = shell.querySelector('input[name="payMethod"]:checked').value;
+
+        let valid = true;
+        if (chosen === 'paypal') {
+            const email = payForm.querySelector('[name="paypal_email"]').value.trim();
+            if (!email || !email.includes('@')) { alert('Enter a valid PayPal email.'); valid = false; }
+        } else if (chosen === 'card') {
+            const num = payForm.querySelector('[name="card_number"]').value.replace(/\s+/g, '');
+            const cvv = payForm.querySelector('[name="card_cvv"]').value.trim();
+            const name = payForm.querySelector('[name="card_name"]').value.trim();
+            const exp = payForm.querySelector('[name="card_exp"]').value.trim();
+            if (num.length < 13 || num.length > 19) { alert('Enter a valid card number.'); valid = false; }
+            if (!/^\d{3,4}$/.test(cvv)) { alert('Enter a valid CVV.'); valid = false; }
+            if (!name) { alert('Enter cardholder name.'); valid = false; }
+            if (!/^\d{2}\/\d{2}$/.test(exp)) { alert('Enter expiry MM/YY.'); valid = false; }
+        } else if (chosen === 'atm') {
+            const num = payForm.querySelector('[name="atm_number"]').value.replace(/\s+/g, '');
+            const holder = payForm.querySelector('[name="atm_holder"]').value.trim();
+            const exp = payForm.querySelector('[name="atm_exp"]').value.trim();
+            if (num.length < 13 || num.length > 19) { alert('Enter a valid card number.'); valid = false; }
+            if (!holder) { alert('Enter cardholder name.'); valid = false; }
+            if (!/^\d{2}\/\d{2}$/.test(exp)) { alert('Enter expiry MM/YY.'); valid = false; }
+        }
+
+        if (valid) showPaymentSuccess(shell, ch, selectedColor);
+    };
+}
+
+// ✅ Success screen with animated popup
+function showPaymentSuccess(shell, ch, selectedColor) {
+    const content = shell.querySelector('.modal-card');
+    content.innerHTML = `
+      <div style="padding:28px;text-align:center">
+        <div style="font-size:48px;color:#22c55e;animation:pulse 1s ease-in-out infinite;">
+          <i class="fa fa-check-circle"></i>
+        </div>
+        <h3 style="margin:12px 0 6px">${ch.name}</h3>
+        <p style="color:#374151;margin:0 0 18px">
+          ✅ Order confirmed! Your <strong>${ch.name}</strong> in <strong>${selectedColor}</strong> has been placed successfully.
+        </p>
+        <button class="btn btn-primary" id="doneOk" data-ripple>OK</button>
+      </div>
+      <style>
+        @keyframes pulse {
+          0% { transform: scale(1); opacity: 1; }
+          50% { transform: scale(1.1); opacity: 0.8; }
+          100% { transform: scale(1); opacity: 1; }
+        }
+      </style>
+    `;
+
+    shell.querySelector('#doneOk').addEventListener('click', () => {
+        alert("🎉 Your payment has been done successfully!\n🪑 Your chair is on the way!");
+        closeModal(shell);
+    });
+
+    setTimeout(() => {
+        if (shell && shell.parentElement) closeModal(shell);
+    }, 4000);
+}
+
+// Delegate clicks - This is the critical part for making all buttons work.
+document.addEventListener('click', e => {
+    // Find the closest parent element that has a data-action attribute
+    const v = e.target.closest('[data-action]');
+    if (!v) return; // If no action element is found, stop.
+    
+    // Destructure data attributes
+    const { action, id } = v.dataset;
+    
+    // Look up the chair data based on the ID
+    const ch = chairs.find(x => x.id === id);
+
+    // Ensure chair data is found before attempting actions that need it
+    if (!ch) {
+        console.error('Chair data not found for ID:', id);
+        return; 
+    }
+    
+    // Execute the appropriate action
+    if (action === 'view') showModal(ch);
+    if (action === 'download') downloadDoc(ch);
+    if (action === 'buy') showPaymentModal(ch);
+});
+
+// Contact form inline success
+$('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    const msg = document.createElement('div');
+    msg.style.cssText = 'padding:15px;margin-top:15px;border-radius:10px;background:#d1e7dd;color:#0f5132;border:1px solid #badbcc';
+    msg.textContent = 'Request submitted successfully! A representative will contact you via email shortly (frontend demo).';
+    form.parentNode.insertBefore(msg, form.nextSibling);
+    form.reset();
+    setTimeout(() => msg.remove(), 5000);
+});
+
+// Keyboard escape closes modal
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        const wrap = document.querySelector('.modal-wrap');
+        if (wrap) closeModal(wrap.parentElement);
+    }
+});
+// 1. Get the necessary elements from the DOM
+    const navInner = document.querySelector('.nav-inner');
+    const navToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelectorAll('.navlink'); // To close menu on link click
+
+    // 2. Function to handle the menu toggle
+    function toggleMenu() {
+        // Toggle the 'menu-open' class on the container
+        const isOpen = navInner.classList.toggle('menu-open');
+        
+        // Update the ARIA attribute for accessibility (changes the state from 'false' to 'true' or vice-versa)
+        navToggle.setAttribute('aria-expanded', isOpen);
+    }
+
+    // 3. Attach the event listener to the toggle button
+    if (navToggle) {
+        navToggle.addEventListener('click', toggleMenu);
+    }
+
+    // 4. Close the menu when a link is clicked (for better mobile user experience)
+    if (navLinks.length > 0) {
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // Only close if the menu is actually open
+                if (navInner.classList.contains('menu-open')) {
+                    toggleMenu(); // Re-use the toggle function to close it
+                }
+            });
+        });
+    }
+
+    // 5. Optional: Handle the 'shrink' class on scroll (from your CSS)
+    const headerNav = document.getElementById('siteNav');
+    if (headerNav) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                headerNav.classList.add('shrink');
+            } else {
+                headerNav.classList.remove('shrink');
+            }
+        });
+    }
+    // Get all elements that need to fade in
+    const fadeElements = document.querySelectorAll('.fade');
+
+    // Create a new Intersection Observer instance
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            // Check if the element is intersecting (in view)
+            if (entry.isIntersecting) {
+                // Add the 'show' class to trigger the CSS animation
+                entry.target.classList.add('show');
+                
+                // Stop observing the element once it has shown up
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        // Options for the observer
+        root: null, // viewport is the root
+        rootMargin: '0px',
+        threshold: 0.1 // Trigger when 10% of the element is visible
+    });
+
+    // Loop through all fade elements and tell the observer to watch them
+    fadeElements.forEach(element => {
+        observer.observe(element);
+    });
+
+    // NOTE: If you are adding this script to an existing file, ensure you combine 
+    // it safely with your existing mobile navigation JS code.
+// Kick off reveals
+hookReveals();
+
+
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const speed = 100;  
+
+        const increment = target / speed;
+
+        if(count < target){
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 20);
+        } else {
+            counter.innerText = target;
+        }
+    };
+
+    updateCount();
+});
+
+
+
+</script>
+  </body>
+</html>
